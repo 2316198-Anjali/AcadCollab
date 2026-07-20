@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+{% block title %}AcadCollab | Academic Collaboration Platform{% endblock %}
+
+{% block content %}
+
+<section class="landing-hero">
+
+    <div class="hero-content">
+        <h1>Collaborate on Academic Projects Seamlessly</h1>
+        <p>
+            AcadCollab helps students and teams manage academic projects,
+            track progress, and collaborate efficiently in one place.
+        </p>
+
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'core:dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+                <a href="{% url 'projects:create_project' %}" class="btn btn-outline">Create Project</a>
+            {% else %}
+                <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Get Started</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+</section>
+
+<section class="features-section">
+
+    <h2 class="section-title center">Core Features</h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <h3>Project Workspaces</h3>
+            <p>Create and manage academic projects with structured team collaboration.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Join via Code</h3>
+            <p>Easily join projects using a secure join code system.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Task Management</h3>
+            <p>Organize work using a Kanban-style task board.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Milestones</h3>
+            <p>Track deadlines and submissions with milestone-based progress.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Team Collaboration</h3>
+            <p>Communicate and share ideas with your project team.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Simple & Clean UI</h3>
+            <p>Designed for academic use with minimal distractions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cta-section">
+
+    <div class="cta-box">
+        <h2>Start Your Project Today</h2>
+        <p>Create or join a project and begin collaborating instantly.</p>
+
+        <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Create Account</a>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+.contribution-card {
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.contribution-table-wrapper {
+    overflow-x: auto;
+}
+
+.contribution-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.contribution-table th,
+.contribution-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e8ecf3;
+    text-align: left;
+}
+
+.contribution-table thead th {
+    background: #f7f8fc;
+    color: #0f214d;
+    font-weight: 800;
+}
+
+.contribution-table tbody tr:hover {
+    background: #fafbfe;
+}

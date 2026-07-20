@@ -1,0 +1,136 @@
+{% extends 'core/base.html' %}
+{% block title %}Project Discussion | {{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title">{{ project.title }} - Communication</h1>
+            <p class="page-subtitle">Collaborate with your team through discussion and shared files.</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'projects:project_detail' project.id %}" class="btn btn-outline">Back to Project</a>
+        </div>
+    </div>
+
+    <div class="communication-layout">
+        <div class="communication-sidebar">
+            <div class="card communication-form-card">
+                <h2 class="section-title">Post Discussion</h2>
+
+                <form method="post" action="{% url 'communication:project_discussion' project.id %}" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="{{ comment_form.message.id_for_label }}">Message</label>
+                        {{ comment_form.message }}
+                        {% if comment_form.message.errors %}
+                            <div class="form-error">{{ comment_form.message.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    {% if comment_form.non_field_errors %}
+                        <div class="form-error form-error-block">
+                            {{ comment_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" name="post_comment" class="btn btn-primary btn-full">Post Comment</button>
+                </form>
+            </div>
+
+            <div class="card communication-form-card">
+                <h2 class="section-title">Upload File</h2>
+
+                <form method="post" action="{% url 'communication:project_discussion' project.id %}" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="{{ file_form.title.id_for_label }}">File Title</label>
+                        {{ file_form.title }}
+                        {% if file_form.title.errors %}
+                            <div class="form-error">{{ file_form.title.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ file_form.file.id_for_label }}">Select File</label>
+                        {{ file_form.file }}
+                        {% if file_form.file.errors %}
+                            <div class="form-error">{{ file_form.file.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    {% if file_form.non_field_errors %}
+                        <div class="form-error form-error-block">
+                            {{ file_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" name="upload_file" class="btn btn-primary btn-full">Upload File</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="communication-main">
+            <div class="card communication-section-card">
+                <div class="section-header">
+                    <h2 class="section-title">Discussion Board</h2>
+                </div>
+
+                {% if comments %}
+                    <div class="discussion-list">
+                        {% for comment in comments %}
+                            <div class="discussion-item">
+                                <div class="discussion-header">
+                                    <div>
+                                        <h4>{{ comment.user.get_full_name|default:comment.user.username }}</h4>
+                                        <p>{{ comment.created_at|date:"M d, Y - H:i" }}</p>
+                                    </div>
+                                </div>
+                                <div class="discussion-body">
+                                    <p>{{ comment.message|linebreaksbr }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state-card">
+                        <h3>No Comments Yet</h3>
+                        <p>Start the discussion by posting the first comment.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card communication-section-card">
+                <div class="section-header">
+                    <h2 class="section-title">Shared Files</h2>
+                </div>
+
+                {% if files %}
+                    <div class="file-list">
+                        {% for file in files %}
+                            <div class="file-item">
+                                <div>
+                                    <h4>{{ file.title }}</h4>
+                                    <p>
+                                        Uploaded by {{ file.uploaded_by.get_full_name|default:file.uploaded_by.username }}
+                                        on {{ file.uploaded_at|date:"M d, Y - H:i" }}
+                                    </p>
+                                </div>
+                                <a href="{{ file.file.url }}" class="btn btn-outline btn-sm" target="_blank">Open File</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state-card">
+                        <h3>No Files Uploaded</h3>
+                        <p>Upload important project files so your team can access them here.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

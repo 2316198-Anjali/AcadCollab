@@ -1,0 +1,38 @@
+
+{% extends 'core/base.html' %}
+{% block title %}Join Project | AcadCollab{% endblock %}
+
+{% block content %}
+<section class="page-section auth-like-section">
+    <div class="center-card join-card">
+        <div class="card-header-block">
+            <h1 class="page-title">Join Project</h1>
+            <p class="page-subtitle">Enter the invite or join code to access an academic project workspace.</p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.join_code.id_for_label }}">Project Code</label>
+                {{ form.join_code }}
+                {% if form.join_code.errors %}
+                    <div class="form-error">{{ form.join_code.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-error form-error-block">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary btn-full">Join Project</button>
+        </form>
+
+        <div class="bottom-helper-text">
+            <p>Want to create your own workspace? <a href="{% url 'projects:create_project' %}">Create Project</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

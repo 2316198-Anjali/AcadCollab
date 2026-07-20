@@ -1,0 +1,202 @@
+{% extends 'core/base.html' %}
+{% block title %}Milestones | {{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title">{{ project.title }} - Milestones</h1>
+            <p class="page-subtitle">Track milestone deadlines, submissions, and project progress updates.</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'projects:project_detail' project.id %}" class="btn btn-outline">Back to Project</a>
+        </div>
+    </div>
+
+    <div class="milestone-page-layout">
+        {% if is_owner %}
+            <div class="milestone-form-panel card">
+                <h2 class="section-title">Create Milestone</h2>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}">Milestone Title</label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="form-error">{{ form.title.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">Description</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="form-error">{{ form.description.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.due_date.id_for_label }}">Due Date</label>
+                        {{ form.due_date }}
+                        {% if form.due_date.errors %}
+                            <div class="form-error">{{ form.due_date.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Add Milestone</button>
+                </form>
+            </div>
+        {% else %}
+        <p>Only owner can create milestones</p>
+        {% endif %}
+
+        <div class="milestone-content">
+            <div class="milestone-section">
+                <div class="section-header">
+                    <h2 class="section-title">Pending Milestones</h2>
+                </div>
+
+                {% if pending_milestones %}
+                    <div class="milestone-list">
+                        {% for milestone in pending_milestones %}
+                            <div class="milestone-card">
+                                <div class="milestone-card-header">
+                                    <div>
+                                        <h3>{{ milestone.title }}</h3>
+                                        <p class="milestone-meta">
+                                            Created by {{ milestone.created_by.username }}
+                                        </p>
+                                    </div>
+                                    <span class="badge milestone-badge pending-badge">Pending</span>
+                                </div>
+
+                                {% if milestone.description %}
+                                    <p class="milestone-description">{{ milestone.description }}</p>
+                                {% endif %}
+
+                                <div class="milestone-info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">Due Date</span>
+                                        <span class="info-value">
+                                            {% if milestone.due_date %}
+                                                {{ milestone.due_date }}
+                                            {% else %}
+                                                Not set
+                                            {% endif %}
+                                        </span>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span class="info-label">Created</span>
+                                        <span class="info-value">{{ milestone.created_at|date:"M d, Y" }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="milestone-actions">
+                                    <a href="{% url 'milestones:submit_milestone' milestone.id %}" class="btn btn-primary btn-sm">
+                                        Submit Milestone
+                                    </a>
+                                </div>
+
+                                <div class="feedback-box">
+                                    <h4>Feedback / Notes</h4>
+                                    <form method="post" action="{% url 'milestones:update_milestone_feedback' milestone.id %}">
+                                        {% csrf_token %}
+                                        <textarea name="feedback" class="form-control" rows="4" placeholder="Add optional feedback or notes">
+                                            {{ milestone.feedback|default:'' }}</textarea>
+                                        <button type="submit" class="btn btn-outline btn-sm feedback-btn">Save Feedback</button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state-card">
+                        <h3>No Pending Milestones</h3>
+                        <p>All current milestones have been submitted, or none have been created yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="milestone-section">
+                <div class="section-header">
+                    <h2 class="section-title">Submitted Milestones</h2>
+                </div>
+
+                {% if submitted_milestones %}
+                    <div class="milestone-list">
+                        {% for milestone in submitted_milestones %}
+                            <div class="milestone-card submitted-card">
+                                <div class="milestone-card-header">
+                                    <div>
+                                        <h3>{{ milestone.title }}</h3>
+                                        <p class="milestone-meta">
+                                            Submitted on
+                                            {% if milestone.submitted_at %}
+                                                {{ milestone.submitted_at|date:"M d, Y - H:i" }}
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                    <span class="badge milestone-badge submitted-badge">Submitted</span>
+                                </div>
+
+                                {% if milestone.description %}
+                                    <p class="milestone-description">{{ milestone.description }}</p>
+                                {% endif %}
+
+                                <div class="milestone-info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">Due Date</span>
+                                        <span class="info-value">
+                                            {% if milestone.due_date %}
+                                                {{ milestone.due_date }}
+                                            {% else %}
+                                                Not set
+                                            {% endif %}
+                                        </span>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span class="info-label">Created By</span>
+                                        <span class="info-value">{{ milestone.created_by.username }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="milestone-actions">
+                                    <a href="{% url 'milestones:reopen_milestone' milestone.id %}" class="btn btn-outline btn-sm">
+                                        Reopen
+                                    </a>
+                                </div>
+
+                                <div class="feedback-box">
+                                    <h4>Feedback / Notes</h4>
+                                    <form method="post" action="{% url 'milestones:update_milestone_feedback' milestone.id %}">
+                                        {% csrf_token %}
+                                        <textarea name="feedback" class="form-control" rows="4" placeholder="Add optional feedback or notes">
+                                            {{ milestone.feedback|default:'' }}</textarea>
+                                        <button type="submit" class="btn btn-outline btn-sm feedback-btn">Save Feedback</button>
+                                    </form>
+
+                                    {% if milestone.feedback_updated_at %}
+                                        <p class="feedback-time">Last updated: {{ milestone.feedback_updated_at|date:"M d, Y - H:i" }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state-card">
+                        <h3>No Submitted Milestones Yet</h3>
+                        <p>Submitted milestones will appear here once your team marks them as completed.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

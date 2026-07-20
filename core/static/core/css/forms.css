@@ -1,0 +1,40 @@
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.form-control:focus {
+    border-color: #f8a40b;
+    outline: none;
+}
+
+.form-error {
+    color: red;
+    font-size: 0.85rem;
+}
+
+.form-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.two-columns {
+    grid-template-columns: 1fr 1fr;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}

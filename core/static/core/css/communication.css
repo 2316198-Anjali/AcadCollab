@@ -1,0 +1,62 @@
+.communication-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.communication-sidebar {
+    display: grid;
+    gap: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.communication-form-card,
+.communication-section-card {
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.communication-main {
+    display: grid;
+    gap: 24px;
+}
+
+.discussion-list,
+.file-list {
+    display: grid;
+    gap: 16px;
+}
+
+.discussion-item,
+.file-item {
+    background: #f7f8fc;
+    border: 1px solid #e7ebf2;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.discussion-header h4,
+.file-item h4 {
+    color: #0f214d;
+    margin-bottom: 4px;
+}
+
+.discussion-header p,
+.file-item p {
+    color: #687182;
+    font-size: 0.9rem;
+}
+
+.discussion-body {
+    margin-top: 10px;
+    color: #37445f;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}

@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AcadCollab{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/projects.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/tasks.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/milestones.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/communication.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/contribution.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/responsive.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="container nav-container">
+        <a href="{% url 'core:home' %}" class="brand">AcadCollab</a>
+
+        <nav class="nav-links">
+            <a href="{% url 'core:home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'core:dashboard' %}">Dashboard</a>
+                <a href="{% url 'projects:create_project' %}">Create Project</a>
+                <a href="{% url 'projects:project_list' %}">Projects</a>
+                <a href="{% url 'projects:join_project' %}">Join</a>
+            {% endif %}
+        </nav>
+
+        <div class="nav-auth">
+            {% if user.is_authenticated %}
+                <span class="user-chip">{{ user.username }}</span>
+                <a href="{% url 'accounts:logout' %}" class="btn btn-outline">Logout</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="main-wrapper">
+    <div class="container">
+        {% if messages %}
+            <div class="messages-wrapper">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+</body>
+</html>

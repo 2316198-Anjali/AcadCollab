@@ -1,0 +1,18 @@
+.auth-card {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.auth-card-wide {
+    max-width: 700px;
+}
+
+.auth-title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.center-card {
+    margin-top: 40px;
+}

@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}Login | AcadCollab{% endblock %}
+
+{% block content %}
+<section class="page-section auth-like-section">
+    <div class="center-card auth-card">
+        <div class="card-header-block">
+            <h1 class="page-title auth-title">Login</h1>
+            <p class="page-subtitle">Access your academic project workspace.</p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="form-error">{{ form.username.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <div class="form-error">{{ form.password.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-error form-error-block">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <div class="bottom-helper-text">
+            <p>Don’t have an account? <a href="{% url 'accounts:signup' %}">Sign up</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,132 @@
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 1100px) {
+    .task-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form-panel {
+        position: static;
+    }
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    .milestone-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .milestone-form-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    .milestone-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .milestone-card-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-stats.five-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-stats,
+    .dashboard-stats.five-grid,
+    .quick-actions,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .project-card-badges {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .overview-row,
+    .member-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .overview-value {
+        text-align: left;
+    }
+}
+
+@media (max-width: 1100px) {
+    .communication-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .communication-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    .file-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

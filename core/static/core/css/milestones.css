@@ -1,0 +1,125 @@
+.milestone-page-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.milestone-form-panel {
+    position: sticky;
+    top: 20px;
+}
+
+.milestone-content {
+    display: grid;
+    gap: 28px;
+}
+
+.milestone-section {
+    display: grid;
+    gap: 16px;
+}
+
+.milestone-list {
+    display: grid;
+    gap: 18px;
+}
+
+.milestone-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 1px solid #edf0f5;
+}
+
+.submitted-card {
+    border-left: 5px solid #2d7a3e;
+}
+
+.milestone-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.milestone-card-header h3 {
+    color: #0f214d;
+    font-size: 1.2rem;
+}
+
+.milestone-meta {
+    color: #687182;
+    font-size: 0.92rem;
+}
+
+.milestone-description {
+    color: #556176;
+    margin-bottom: 14px;
+}
+
+.milestone-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.info-item {
+    background: #f8f9fc;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.info-label {
+    display: block;
+    color: #687182;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    color: #0f214d;
+    font-weight: 700;
+}
+
+.milestone-actions {
+    margin-bottom: 18px;
+}
+
+.milestone-badge {
+    font-size: 0.8rem;
+}
+
+.pending-badge {
+    background: #fff4dd;
+    color: #ad6a00;
+}
+
+.submitted-badge {
+    background: #eaf7ec;
+    color: #2d7a3e;
+}
+
+.feedback-box {
+    background: #f8f9fc;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.feedback-box h4 {
+    margin-bottom: 10px;
+    color: #0f214d;
+}
+
+.feedback-btn {
+    margin-top: 10px;
+}
+
+.feedback-time {
+    margin-top: 10px;
+    color: #687182;
+    font-size: 0.88rem;
+}

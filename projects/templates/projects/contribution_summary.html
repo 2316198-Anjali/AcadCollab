@@ -1,0 +1,57 @@
+{% extends 'core/base.html' %}
+{% block title %}Contribution Summary | {{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title">{{ project.title }} - Contribution Summary</h1>
+            <p class="page-subtitle">Review team activity and contribution across tasks, milestones, discussions, and files.</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'projects:project_detail' project.id %}" class="btn btn-outline">Back to Project</a>
+        </div>
+    </div>
+
+    <div class="card contribution-card">
+        {% if summary_rows %}
+            <div class="contribution-table-wrapper">
+                <table class="contribution-table">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Role</th>
+                            <th>Assigned Tasks</th>
+                            <th>Completed Tasks</th>
+                            <th>Created Tasks</th>
+                            <th>Milestones Created</th>
+                            <th>Comments Posted</th>
+                            <th>Files Uploaded</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in summary_rows %}
+                            <tr>
+                                <td>{{ row.member.get_full_name|default:row.member.username }}</td>
+                                <td>{{ row.role }}</td>
+                                <td>{{ row.assigned_tasks_count }}</td>
+                                <td>{{ row.completed_tasks_count }}</td>
+                                <td>{{ row.created_tasks_count }}</td>
+                                <td>{{ row.milestones_created_count }}</td>
+                                <td>{{ row.comments_posted_count }}</td>
+                                <td>{{ row.files_uploaded_count }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state-card">
+                <h3>No Contribution Data Yet</h3>
+                <p>Contribution details will appear here as members start participating in the project.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

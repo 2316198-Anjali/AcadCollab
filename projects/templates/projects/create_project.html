@@ -1,0 +1,86 @@
+{% extends 'core/base.html' %}
+{% block title %}Create Project | AcadCollab{% endblock %}
+
+{% block content %}
+<section class="page-section narrow-section">
+    <div class="form-page-header">
+        <h1 class="page-title">Create New Project</h1>
+        <p class="page-subtitle">Set up a new academic workspace for your team.</p>
+    </div>
+
+    <div class="form-card large-form-card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-grid two-columns">
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}">Project Title</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="form-error">{{ form.title.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.team_size.id_for_label }}">Team Size</label>
+                    {{ form.team_size }}
+                    {% if form.team_size.errors %}
+                        <div class="form-error">{{ form.team_size.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.supervisor_name.id_for_label }}">Supervisor Name</label>
+                    {{ form.supervisor_name }}
+                    {% if form.supervisor_name.errors %}
+                        <div class="form-error">{{ form.supervisor_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.deadline.id_for_label }}">Deadline</label>
+                    {{ form.deadline }}
+                    {% if form.deadline.errors %}
+                        <div class="form-error">{{ form.deadline.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">Project Description</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="form-error">{{ form.description.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.category.id_for_label }}">Project Category</label>
+                {{ form.category }}
+                {% if form.category.errors %}
+                    <div class="form-error">{{ form.category.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.supervisor_email.id_for_label }}">Supervisor Email (Optional)</label>
+                {{ form.supervisor_email }}
+                {% if form.supervisor_email.errors %}
+                    <div class="form-error">{{ form.supervisor_email.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-error form-error-block">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create Workspace</button>
+                <a href="{% url 'projects:project_list' %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ project.title }} | AcadCollab{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="project-detail-header card">
+        <div class="project-detail-main">
+            <div class="project-header-top">
+                <h1 class="page-title">{{ project.title }}</h1>
+                <span class="badge category-badge">{{ project.get_category_display }}</span>
+                <span class="badge status-badge status-{{ project.status }}">{{ project.get_status_display }}</span>
+            </div>
+
+            <p class="page-subtitle">
+                {{ project.description }}
+            </p>
+
+            <div class="project-quick-meta">
+                <div class="meta-box">
+                    <span class="meta-label">Team Size</span>
+                    <span class="meta-value">{{ project.team_size }}</span>
+                </div>
+
+                <div class="meta-box">
+                    <span class="meta-label">Deadline</span>
+                    <span class="meta-value">
+                        {% if project.deadline %}
+                            {{ project.deadline }}
+                        {% else %}
+                            Not set
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="meta-box">
+                    <span class="meta-label">Join Code</span>
+                    <span class="meta-value join-code">{{ project.join_code }}</span>
+                </div>
+
+                <div class="meta-box">
+                    <span class="meta-label">Supervisor</span>
+                    <span class="meta-value">
+                        {% if project.supervisor_name %}
+                            {{ project.supervisor_name }}
+                        {% else %}
+                            Not assigned
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-detail-actions">
+            <a href="{% url 'tasks:project_kanban' project.id %}" class="btn btn-primary">Open Kanban</a>
+            <a href="{% url 'projects:project_list' %}" class="btn btn-outline">Back to Projects</a>
+        </div>
+    </div>
+
+    {% if is_owner %}
+        <div class="card detail-card status-action-card">
+            <h2 class="section-card-title">Project Status Controls</h2>
+            <div class="status-action-list">
+                <a href="{% url 'projects:update_project_status' project.id 'active' %}" class="btn btn-outline">Set Active</a>
+                <a href="{% url 'projects:update_project_status' project.id 'completed' %}" class="btn btn-outline">Mark Completed</a>
+                <a href="{% url 'projects:update_project_status' project.id 'archived' %}" class="btn btn-outline">Archive</a>
+                <a href="{% url 'projects:update_project_status' project.id 'suspended' %}" class="btn btn-outline">Suspend</a>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="detail-grid">
+        <div class="card detail-card">
+            <h2 class="section-card-title">Project Overview</h2>
+
+            <div class="overview-list">
+                <div class="overview-row">
+                    <span class="overview-label">Created By</span>
+                    <span class="overview-value">{{ project.created_by.get_full_name|default:project.created_by.username }}</span>
+                </div>
+
+                <div class="overview-row">
+                    <span class="overview-label">Created At</span>
+                    <span class="overview-value">{{ project.created_at|date:"M d, Y" }}</span>
+                </div>
+
+                <div class="overview-row">
+                    <span class="overview-label">Supervisor Email</span>
+                    <span class="overview-value">
+                        {% if project.supervisor_email %}
+                            {{ project.supervisor_email }}
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="overview-row">
+                    <span class="overview-label">Workspace Access</span>
+                    <span class="overview-value">Only visible to assigned members</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card detail-card">
+            <h2 class="section-card-title">Team Members</h2>
+
+            {% if members %}
+                <div class="members-list">
+                    {% for membership in members %}
+                        <div class="member-item">
+                            <div>
+                                <h4>{{ membership.user.get_full_name|default:membership.user.username }}</h4>
+                                <p>{{ membership.user.email|default:"No email available" }}</p>
+                            </div>
+                            <span class="role-badge role-{{ membership.role }}">{{ membership.get_role_display }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted-text">No members found in this project yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-grid lower-grid">
+        <div class="card detail-card">
+            <h2 class="section-card-title">Next Steps</h2>
+
+            <div class="action-list">
+                <a href="{% url 'tasks:project_kanban' project.id %}" class="action-link-box">
+                    <span class="action-title">Manage Tasks</span>
+                    <span class="action-desc">Create, assign, and update task progress on the Kanban board.</span>
+                </a>
+
+                <a href="{% url 'milestones:project_milestones' project.id %}" class="action-link-box">
+                    <span class="action-title">View Milestones</span>
+                    <span class="action-desc">Track deadlines, submissions, and milestone progress.</span>
+                </a>
+
+                <a href="{% url 'communication:project_discussion' project.id %}" class="action-link-box">
+                    <span class="action-title">Project Discussion</span>
+                    <span class="action-desc">Post comments, collaborate with team members, and share updates.</span>
+                </a>
+
+                <a href="{% url 'projects:contribution_summary' project.id %}" class="action-link-box">
+                    <span class="action-title">Contribution Summary</span>
+                    <span class="action-desc">Review team contribution across tasks, milestones, comments, and files.</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="card detail-card">
+            <h2 class="section-card-title">Workspace Access Note</h2>
+
+            <p class="muted-text">
+                This page is only available to active members of this project. Users should only see projects on their
+                dashboard if they have valid project membership access.
+            </p>
+
+            {% if is_owner %}
+            <div class="meta-box">
+                <span class="meta-label">Join Code</span>
+                <span class="meta-value join-code">{{ project.join_code }}</span>
+            </div>
+            {% endif %}
+            {% if not is_owner %}
+            <p class="muted-text">Only the project owner can view the join code.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

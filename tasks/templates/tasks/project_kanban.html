@@ -1,0 +1,281 @@
+{% extends 'core/base.html' %}
+{% block title %}Kanban Board | {{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title">{{ project.title }} - Kanban Board</h1>
+            <p class="page-subtitle">Track tasks and project progress across different stages.</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'projects:project_detail' project.id %}" class="btn btn-outline">Back to Project</a>
+        </div>
+    </div>
+
+    <div class="task-page-layout">
+        {% if is_owner %}
+            <div class="task-form-panel card">
+                <h2 class="section-title">Create New Task</h2>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}">Task Title</label>
+                        {{ form.title }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">Description</label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.priority.id_for_label }}">Priority</label>
+                        {{ form.priority }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.due_date.id_for_label }}">Due Date</label>
+                        {{ form.due_date }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.assigned_to.id_for_label }}">Assign To</label>
+                        {{ form.assigned_to }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Add Task</button>
+                </form>
+            </div>
+        {% else %}
+            <div class="task-form-panel card">
+                <h2 class="section-title">Task Controls</h2>
+                <p class="muted-text">Only the project owner can create tasks.</p>
+            </div>
+        {% endif %}
+
+        <div class="kanban-board">
+            <div class="kanban-column">
+                <div class="kanban-column-header todo-header">
+                    <h3>To Do</h3>
+                    <span>{{ todo_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-task-list">
+                    {% for task in todo_tasks %}
+                        <div class="task-card">
+                            <div class="task-card-top">
+                                <h4>{{ task.title }}</h4>
+                                <span class="priority-badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                            </div>
+
+                            {% if task.description %}
+                                <p class="task-desc">{{ task.description|truncatechars:120 }}</p>
+                            {% endif %}
+
+                            <div class="task-meta">
+                                <p><strong>Assigned:</strong>
+                                    {% if task.assigned_to %}
+                                        {{ task.assigned_to.get_full_name|default:task.assigned_to.username }}
+                                    {% else %}
+                                        Unassigned
+                                    {% endif %}
+                                </p>
+
+                                <p><strong>Created By:</strong> {{ task.created_by.get_full_name|default:task.created_by.username }}</p>
+
+                                <p><strong>Due:</strong>
+                                    {% if task.due_date %}
+                                        {{ task.due_date }}
+                                    {% else %}
+                                        Not set
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            {% if is_owner %}
+                                <div class="reassign-box">
+                                    <form method="post" action="{% url 'tasks:reassign_task' task.id %}">
+                                        {% csrf_token %}
+                                        <label class="mini-label">Reassign Task</label>
+                                        <select name="assigned_to" class="form-control">
+                                            <option value="">Unassigned</option>
+                                            {% for membership in project.memberships.all %}
+                                                {% if membership.is_active %}
+                                                    <option value="{{ membership.user.id }}" {% if task.assigned_to == membership.user %}selected{% endif %}>
+                                                        {{ membership.user.get_full_name|default:membership.user.username }}
+                                                    </option>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn btn-outline btn-sm">Update Assignee</button>
+                                    </form>
+                                </div>
+                            {% endif %}
+
+                            <div class="task-actions">
+                                {% if task.assigned_to == user %}
+                                    <a href="{% url 'tasks:update_task_status' task.id 'in_progress' %}" class="btn btn-primary btn-sm">
+                                        Move to In Progress
+                                    </a>
+                                {% else %}
+                                    <span class="task-note">Only the assigned user can move this task.</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="kanban-empty">No tasks in this column.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="kanban-column">
+                <div class="kanban-column-header progress-header">
+                    <h3>In Progress</h3>
+                    <span>{{ in_progress_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-task-list">
+                    {% for task in in_progress_tasks %}
+                        <div class="task-card">
+                            <div class="task-card-top">
+                                <h4>{{ task.title }}</h4>
+                                <span class="priority-badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                            </div>
+
+                            {% if task.description %}
+                                <p class="task-desc">{{ task.description|truncatechars:120 }}</p>
+                            {% endif %}
+
+                            <div class="task-meta">
+                                <p><strong>Assigned:</strong>
+                                    {% if task.assigned_to %}
+                                        {{ task.assigned_to.get_full_name|default:task.assigned_to.username }}
+                                    {% else %}
+                                        Unassigned
+                                    {% endif %}
+                                </p>
+
+                                <p><strong>Created By:</strong> {{ task.created_by.get_full_name|default:task.created_by.username }}</p>
+
+                                <p><strong>Due:</strong>
+                                    {% if task.due_date %}
+                                        {{ task.due_date }}
+                                    {% else %}
+                                        Not set
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            {% if is_owner %}
+                                <div class="reassign-box">
+                                    <form method="post" action="{% url 'tasks:reassign_task' task.id %}">
+                                        {% csrf_token %}
+                                        <label class="mini-label">Reassign Task</label>
+                                        <select name="assigned_to" class="form-control">
+                                            <option value="">Unassigned</option>
+                                            {% for membership in project.memberships.all %}
+                                                {% if membership.is_active %}
+                                                    <option value="{{ membership.user.id }}" {% if task.assigned_to == membership.user %}selected{% endif %}>
+                                                        {{ membership.user.get_full_name|default:membership.user.username }}
+                                                    </option>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn btn-outline btn-sm">Update Assignee</button>
+                                    </form>
+                                </div>
+                            {% endif %}
+
+                            <div class="task-actions dual-actions">
+                                {% if task.assigned_to == user %}
+                                    <a href="{% url 'tasks:update_task_status' task.id 'todo' %}" class="btn btn-outline btn-sm">Back</a>
+                                    <a href="{% url 'tasks:update_task_status' task.id 'done' %}" class="btn btn-primary btn-sm">Mark Done</a>
+                                {% else %}
+                                    <span class="task-note">Only the assigned user can move this task.</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="kanban-empty">No tasks in this column.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="kanban-column">
+                <div class="kanban-column-header done-header">
+                    <h3>Done</h3>
+                    <span>{{ done_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-task-list">
+                    {% for task in done_tasks %}
+                    <div class="task-card">
+                        <div class="task-card-top">
+                            <h4>{{ task.title }}</h4>
+                            <span class="priority-badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                        </div>
+
+                        {% if task.description %}
+                            <p class="task-desc">{{ task.description|truncatechars:120 }}</p>
+                        {% endif %}
+
+                        <div class="task-meta">
+                            <p><strong>Assigned:</strong>
+                                {% if task.assigned_to %}
+                                    {{ task.assigned_to.get_full_name|default:task.assigned_to.username }}
+                                {% else %}
+                                    Unassigned
+                                {% endif %}
+                            </p>
+
+                            <p><strong>Created By:</strong> {{ task.created_by.get_full_name|default:task.created_by.username }}</p>
+
+                            <p><strong>Due:</strong>
+                                {% if task.due_date %}
+                                    {{ task.due_date }}
+                                {% else %}
+                                    Not set
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        {% if is_owner %}
+                            <div class="reassign-box">
+                                <form method="post" action="{% url 'tasks:reassign_task' task.id %}">
+                                    {% csrf_token %}
+                                    <label class="mini-label">Reassign Task</label>
+                                    <select name="assigned_to" class="form-control">
+                                        <option value="">Unassigned</option>
+                                        {% for membership in project.memberships.all %}
+                                            {% if membership.is_active %}
+                                                <option value="{{ membership.user.id }}" {% if task.assigned_to == membership.user %}selected{% endif %}>
+                                                    {{ membership.user.get_full_name|default:membership.user.username }}
+                                                </option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn btn-outline btn-sm">Update Assignee</button>
+                                </form>
+                            </div>
+                        {% endif %}
+
+                        <div class="task-actions">
+                            {% if task.assigned_to == user %}
+                                <a href="{% url 'tasks:update_task_status' task.id 'in_progress' %}" class="btn btn-outline btn-sm">Reopen</a>
+                            {% else %}
+                                <span class="task-note">Only the assigned user can move this task.</span>
+                            {% endif %}
+                        </div>
+                    </div>                     
+                    {% empty %}
+                        <div class="kanban-empty">No tasks in this column.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

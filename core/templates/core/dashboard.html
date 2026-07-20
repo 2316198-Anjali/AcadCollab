@@ -1,0 +1,113 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard | AcadCollab{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title">Welcome, {{ user.first_name|default:user.username }}</h1>
+            <p class="page-subtitle">Manage your academic projects and collaboration workspace.</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'projects:create_project' %}" class="btn btn-primary">Create Project</a>
+            <a href="{% url 'projects:join_project' %}" class="btn btn-outline">Join Project</a>
+        </div>
+    </div>
+
+    <div class="dashboard-stats five-grid">
+        <div class="stat-card">
+            <h3>{{ total_projects }}</h3>
+            <p>Total Projects</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ active_projects }}</h3>
+            <p>Active Projects</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ completed_projects }}</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ archived_projects }}</h3>
+            <p>Archived</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ suspended_projects }}</h3>
+            <p>Suspended</p>
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <div class="section-header">
+            <h2 class="section-title">Recent Active Projects</h2>
+            <a href="{% url 'projects:project_list' %}" class="view-all">View All</a>
+        </div>
+
+        {% if projects %}
+            <div class="project-grid">
+                {% for project in projects %}
+                    <div class="project-card">
+                        <div class="project-card-header">
+                            <h3>{{ project.title }}</h3>
+                            <div class="project-card-badges">
+                                <span class="badge category-badge">{{ project.get_category_display }}</span>
+                                <span class="badge status-badge status-{{ project.status }}">{{ project.get_status_display }}</span>
+                            </div>
+                        </div>
+
+                        <p class="project-description">{{ project.description|truncatechars:100 }}</p>
+
+                        <div class="project-meta">
+                            <p><strong>Deadline:</strong>
+                                {% if project.deadline %}
+                                    {{ project.deadline }}
+                                {% else %}
+                                    Not set
+                                {% endif %}
+                            </p>
+
+                            <p><strong>Join Code:</strong> {{ project.join_code }}</p>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <a href="{% url 'projects:project_detail' project.id %}" class="btn btn-primary">Open</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state-card">
+                <h3>No Active Projects</h3>
+                <p>You do not currently have any active projects. Create one or reactivate an existing project.</p>
+                <a href="{% url 'projects:create_project' %}" class="btn btn-primary">Create Project</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-section">
+        <h2 class="section-title">Quick Actions</h2>
+
+        <div class="quick-actions">
+            <a href="{% url 'projects:create_project' %}" class="action-box">
+                <h4>Create Project</h4>
+                <p>Start a new academic workspace.</p>
+            </a>
+
+            <a href="{% url 'projects:join_project' %}" class="action-box">
+                <h4>Join Project</h4>
+                <p>Enter a project code to join.</p>
+            </a>
+
+            <a href="{% url 'projects:project_list' %}" class="action-box">
+                <h4>Manage Tasks</h4>
+                <p>Open a project and manage its Kanban board.</p>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
